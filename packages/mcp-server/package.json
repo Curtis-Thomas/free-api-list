@@ -1,4 +1,5 @@
 {
+  "mcpName": "io.github.Curtis-Thomas/free-api-list",
   "name": "@free-api-list/mcp-server",
   "version": "0.2.0",
   "description": "An MCP server that lets AI agents list, search and get suggestions from a catalog of free public APIs.",

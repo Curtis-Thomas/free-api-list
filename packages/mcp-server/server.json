@@ -1,0 +1,18 @@
+{
+  "name": "io.github.Curtis-Thomas/free-api-list",
+  "description": "An MCP server that lets AI agents list, search and get suggestions from a catalog of free public APIs.",
+  "repository": "https://github.com/Curtis-Thomas/free-api-list",
+  "source": "github",
+  "subfolder": "packages/mcp-server",
+  "version": "0.2.0",
+  "packages": [
+    {
+      "version": "0.2.0",
+      "registryType": "npm",
+      "identifier": "@free-api-list/mcp-server",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
