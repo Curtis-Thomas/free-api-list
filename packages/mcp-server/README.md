@@ -18,6 +18,8 @@ The server does **not** make HTTP calls to the cataloged APIs — that is the co
 
 ## Install (stdio)
 
+The server is listed in the [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.Curtis-Thomas/free-api-list`.
+
 Requires Node.js 24 or later. Most MCP clients start the server for you with `npx`, which downloads the latest version on first use:
 
 ```bash
