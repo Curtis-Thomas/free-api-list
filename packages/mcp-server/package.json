@@ -10,7 +10,13 @@
     "claude",
     "free-api",
     "public-api",
-    "api-catalog"
+    "api-catalog",
+    "cursor",
+    "claude-code",
+    "ai-agents",
+    "free-apis",
+    "public-apis",
+    "api-directory"
   ],
   "homepage": "https://github.com/Curtis-Thomas/free-api-list/tree/main/packages/mcp-server#readme",
   "bugs": {
@@ -56,7 +62,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
