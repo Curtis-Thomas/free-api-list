@@ -18,6 +18,8 @@ The server does **not** make HTTP calls to the cataloged APIs — that is the co
 
 ## Install (stdio)
 
+Registry name: `io.github.Curtis-Thomas/free-api-list` (for MCP Registry clients).
+
 Requires Node.js 24 or later. Most MCP clients start the server for you with `npx`, which downloads the latest version on first use:
 
 ```bash
