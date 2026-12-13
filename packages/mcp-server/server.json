@@ -1,9 +1,12 @@
 {
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Curtis-Thomas/free-api-list",
-  "description": "An MCP server that lets AI agents list, search and get suggestions from a catalog of free public APIs.",
-  "repository": "https://github.com/Curtis-Thomas/free-api-list",
-  "source": "github",
-  "subfolder": "packages/mcp-server",
+  "description": "Lets AI agents list, search and get suggestions from a catalog of free public APIs.",
+  "repository": {
+    "url": "https://github.com/Curtis-Thomas/free-api-list",
+    "source": "github",
+    "subfolder": "packages/mcp-server"
+  },
   "version": "0.2.0",
   "packages": [
     {
