@@ -35,4 +35,12 @@ test.describe("home search and filters in the URL", () => {
     await expect(page.getByRole("combobox", { name: "Difficulty" })).toHaveText("beginner");
     await expect(page.getByRole("link", { name: /Dog API/ })).toBeVisible();
   });
+
+  test("typing at normal speed keeps every character and the URL in step", async ({ page }) => {
+    await page.goto("./");
+    const search = page.getByRole("searchbox", { name: "Search APIs" });
+    await search.pressSequentially("weather");
+    await expect(search).toHaveValue("weather");
+    await expect(page).toHaveURL(/[?&]q=weather(&|$)/);
+  });
 });
