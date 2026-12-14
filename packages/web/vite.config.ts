@@ -3,6 +3,8 @@ import { resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv, type Plugin, runnerImport } from "vite";
 
+const SITE_ORIGIN = "https://curtis-thomas.github.io/free-api-list";
+
 function escapeHtml(value: string): string {
   return value
     .replaceAll("&", "&amp;")
@@ -47,15 +49,20 @@ function staticRoutes(): Plugin {
         { configFile: false },
       );
       const { categories, apis } = catalog.loadCatalog();
+      const sitemapPaths = ["", "tools/", "docs/"];
+
       for (const category of categories) {
         writePage(
           category.id,
           category.label,
           `Browse free ${category.label} APIs and test their endpoints in your browser.`,
         );
+        sitemapPaths.push(`${category.id}/`);
       }
       for (const api of apis) {
-        writePage(`${api.category}/${api.id}`, api.name, api.description);
+        const apiPath = `${api.category}/${api.id}`;
+        writePage(apiPath, api.name, api.description);
+        sitemapPaths.push(`${apiPath}/`);
       }
       writePage(
         "tools",
@@ -66,6 +73,20 @@ function staticRoutes(): Plugin {
         "docs",
         "Documentation",
         "Learn how to use the API catalog, contribute an entry and set up the MCP server.",
+      );
+
+      const urlEntries = sitemapPaths.map(
+        (path) => `  <url>\n    <loc>${escapeHtml(`${SITE_ORIGIN}/${path}`)}</loc>\n  </url>`,
+      );
+      writeFileSync(
+        resolve(outDir, "sitemap.xml"),
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries.join("\n")}\n</urlset>\n`,
+        "utf8",
+      );
+      writeFileSync(
+        resolve(outDir, "robots.txt"),
+        `User-agent: *\nAllow: /\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`,
+        "utf8",
       );
     },
   };
