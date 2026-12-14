@@ -1,6 +1,6 @@
 import type { Difficulty } from "@free-api-list/catalog";
 import { Box, Chip, Grid, MenuItem, Stack, TextField, Typography, useTheme } from "@mui/material";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link as RouterLink, useSearchParams } from "react-router";
 import { ApiCard } from "../components/ApiCard.js";
 import { APIS, categoriesWithApis } from "../data/catalog.js";
@@ -18,7 +18,19 @@ export function HomePage() {
   // filtered view can be shared, bookmarked, and restored by Back. Defaults stay out of the URL.
   const [searchParams, setSearchParams] = useSearchParams();
   const categories = categoriesWithApis();
-  const search = searchParams.get("q") ?? "";
+  const urlSearch = searchParams.get("q") ?? "";
+  // The input is driven by local state so typing never waits on the URL round trip
+  // (a controlled input bound straight to the URL drops keystrokes and jumps the cursor).
+  const [searchText, setSearchText] = useState(urlSearch);
+  const lastWrittenSearch = useRef(urlSearch);
+  useEffect(() => {
+    // Re-sync only when the URL changes from outside (e.g. Back), not on our own writes.
+    if (urlSearch !== lastWrittenSearch.current) {
+      lastWrittenSearch.current = urlSearch;
+      setSearchText(urlSearch);
+    }
+  }, [urlSearch]);
+  const search = urlSearch;
   const difficulty = parseDifficulty(searchParams.get("difficulty"));
   const rawCategory = searchParams.get("category");
   const categoryFilter =
@@ -26,7 +38,7 @@ export function HomePage() {
       ? rawCategory
       : "all";
 
-  function updateParams(changes: Record<"q" | "difficulty" | "category", string>) {
+  function updateParams(changes: Partial<Record<"q" | "difficulty" | "category", string>>) {
     // Replace rather than push, so each keystroke doesn't add a history entry.
     setSearchParams(
       (prev) => {
@@ -97,10 +109,13 @@ export function HomePage() {
         <TextField
           label="Search APIs"
           type="search"
-          value={search}
-          onChange={(e) =>
-            updateParams({ q: e.target.value, difficulty, category: categoryFilter })
-          }
+          value={searchText}
+          onChange={(e) => {
+            const value = e.target.value;
+            setSearchText(value);
+            lastWrittenSearch.current = value;
+            updateParams({ q: value });
+          }}
           size="small"
           sx={{ gridColumn: { xs: "1 / -1", sm: "auto" } }}
         />
@@ -109,7 +124,7 @@ export function HomePage() {
           select
           value={difficulty}
           onChange={(e) =>
-            updateParams({ q: search, difficulty: e.target.value, category: categoryFilter })
+            updateParams({ difficulty: e.target.value })
           }
           size="small"
         >
@@ -123,7 +138,7 @@ export function HomePage() {
           label="Category"
           select
           value={categoryFilter}
-          onChange={(e) => updateParams({ q: search, difficulty, category: e.target.value })}
+          onChange={(e) => updateParams({ category: e.target.value })}
           size="small"
         >
           <MenuItem value="all">all</MenuItem>
