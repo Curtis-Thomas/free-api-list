@@ -1,0 +1,31 @@
+{
+  "id": "hydromancer",
+  "name": "Hydromancer",
+  "description": "Hyperliquid market data infrastructure offering a free public requester-pays S3 Parquet historical archive (fills, 1-second candles, liquidations, and L2/L4 order books) plus batch REST and WebSocket APIs.",
+  "category": "cryptocurrency",
+  "difficulty": "intermediate",
+  "baseUrl": "https://api.hydromancer.xyz",
+  "documentationUrl": "https://hydromancer.xyz/hyperliquid-rest-api",
+  "auth": {
+    "required": true,
+    "type": "apiKey"
+  },
+  "endpoints": [
+    {
+      "path": "/info",
+      "method": "POST",
+      "description": "Query Hyperliquid wallet positions, batch fills, builder metrics, and market metadata"
+    }
+  ],
+  "tags": [
+    "hyperliquid",
+    "cryptocurrency",
+    "market-data",
+    "parquet",
+    "orderbook"
+  ],
+  "cors": "unknown",
+  "https": true,
+  "pricing": "freemium",
+  "addedAt": "2026-12-14"
+}
