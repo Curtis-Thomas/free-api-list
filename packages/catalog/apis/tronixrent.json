@@ -1,0 +1,22 @@
+{
+  "id": "tronixrent",
+  "name": "TronixRent",
+  "description": "Compare TRON Energy and Bandwidth packages for USDT (TRC-20) transfers by resource amounts and total quoted price in TRX. Reading quotes is free; renting resources is a separate paid service.",
+  "category": "blockchain",
+  "difficulty": "beginner",
+  "baseUrl": "https://tronix.rent",
+  "documentationUrl": "https://tronix.rent/tron-energy-api",
+  "auth": { "required": false, "type": "none" },
+  "endpoints": [
+    {
+      "path": "/v1/dashboard",
+      "method": "GET",
+      "description": "Read package quotes in result.economics.transfers. For ready packages, rentAmountTrx is the total price for the listed energyAmount and bandwidthAmount."
+    }
+  ],
+  "tags": ["tron", "energy", "bandwidth", "usdt", "trc-20"],
+  "cors": "no",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-14"
+}
