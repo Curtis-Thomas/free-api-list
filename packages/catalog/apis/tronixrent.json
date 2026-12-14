@@ -5,7 +5,7 @@
   "category": "blockchain",
   "difficulty": "beginner",
   "baseUrl": "https://tronix.rent",
-  "documentationUrl": "https://tronix.rent/tron-energy-api",
+  "documentationUrl": "https://gist.github.com/info14fourteen-creator/27d132c7b6f4c32c5d26149ca6354be0",
   "auth": { "required": false, "type": "none" },
   "endpoints": [
     {
