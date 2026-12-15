@@ -1,0 +1,26 @@
+{
+  "id": "youtube-transcripts",
+  "name": "YouTube Transcripts",
+  "description": "Transcripts, subtitles and captions from YouTube videos, Shorts and embed URLs as JSON, with language selection and optional translation. Unofficial API that runs on Apify.",
+  "category": "video",
+  "difficulty": "intermediate",
+  "baseUrl": "https://api.apify.com/v2",
+  "documentationUrl": "https://apify.com/johnvc/YoutubeTranscripts",
+  "auth": {
+    "required": true,
+    "type": "bearer",
+    "notes": "Send an Apify API token as Authorization: Bearer <token>; get one at https://console.apify.com. The Apify free plan gives $5 of usage a month with no credit card, which covers about 1,800 videos at $0.00275 per video; more needs a paid plan or pay-as-you-go."
+  },
+  "endpoints": [
+    {
+      "path": "/acts/johnvc~YoutubeTranscripts/run-sync-get-dataset-items",
+      "method": "POST",
+      "description": "Run the transcript lookup for one or more video URLs and return the transcript items as JSON"
+    }
+  ],
+  "tags": ["youtube", "transcripts", "subtitles", "captions"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "freemium",
+  "addedAt": "2026-12-15"
+}
