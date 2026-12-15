@@ -1,13 +1,18 @@
 {
   "name": "@free-api-list/catalog",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A Zod-validated catalog of free public APIs: the JSON entries, the schema and a loader.",
   "keywords": [
     "free-api",
     "public-api",
     "api-catalog",
     "api-list",
-    "zod"
+    "zod",
+    "free-apis",
+    "public-apis",
+    "dataset",
+    "json",
+    "api-directory"
   ],
   "homepage": "https://github.com/Curtis-Thomas/free-api-list/tree/main/packages/catalog#readme",
   "bugs": {
@@ -73,7 +78,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
