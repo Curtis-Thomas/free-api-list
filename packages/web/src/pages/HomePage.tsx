@@ -123,9 +123,7 @@ export function HomePage() {
           label="Difficulty"
           select
           value={difficulty}
-          onChange={(e) =>
-            updateParams({ difficulty: e.target.value })
-          }
+          onChange={(e) => updateParams({ difficulty: e.target.value })}
           size="small"
         >
           {DIFFICULTIES.map((d) => (
