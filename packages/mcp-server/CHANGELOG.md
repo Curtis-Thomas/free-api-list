@@ -1,5 +1,15 @@
 # @free-api-list/mcp-server
 
+## 0.2.1
+
+### Patch Changes
+
+- [#243](https://github.com/Curtis-Thomas/free-api-list/pull/243) [`eff3586`](https://github.com/Curtis-Thomas/free-api-list/commit/eff3586f7a2843b5584ed4efdfe5b36c1fb464ab) Thanks [@flaviomartil](https://github.com/flaviomartil)! - Add mcpName for the MCP Registry
+
+- [#242](https://github.com/Curtis-Thomas/free-api-list/pull/242) [`13b4aa2`](https://github.com/Curtis-Thomas/free-api-list/commit/13b4aa2321d57dc2c4f37e697eda50efeaf40a67) Thanks [@dipesh-singh07](https://github.com/dipesh-singh07)! - Add npm search keywords.
+- Updated dependencies [[`13b4aa2`](https://github.com/Curtis-Thomas/free-api-list/commit/13b4aa2321d57dc2c4f37e697eda50efeaf40a67)]:
+  - @free-api-list/catalog@0.1.1
+
 ## 0.2.0
 
 ### Minor Changes
