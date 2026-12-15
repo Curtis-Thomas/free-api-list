@@ -9,7 +9,7 @@
   "auth": {
     "required": true,
     "type": "bearer",
-    "notes": "Send an Apify API token as Authorization: Bearer <token>; get one at https://console.apify.com. The Apify free plan gives $5 of usage a month with no credit card, which covers about 1,800 videos at $0.00275 per video; more needs a paid plan or pay-as-you-go."
+    "notes": "Send an Apify API token as Authorization: Bearer <token>; get one at https://console.apify.com. The Apify free plan gives $5 of usage a month with no credit card, which covers about 1,800 videos at $0.00275 per video. Paid plans cost about $0.002-$0.0025 per video, and more usage needs a paid plan or pay-as-you-go."
   },
   "endpoints": [
     {
