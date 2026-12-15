@@ -1,15 +1,15 @@
 {
   "id": "allratestoday",
   "name": "AllRatesToday",
-  "description": "Exchange rates for 160+ currencies, plus the official rate tables of central banks and tax authorities (ECB, Bank of England, HMRC and others) with their publication dates, for apps that must use an official rate.",
+  "description": "Exchange rates for 160+ currencies, plus the official rate tables of central banks and tax authorities (ECB, Bank of England, HMRC and others) with publication dates.",
   "category": "currency-exchange",
-  "difficulty": "beginner",
+  "difficulty": "intermediate",
   "baseUrl": "https://allratestoday.com/api/v1",
   "documentationUrl": "https://allratestoday.com/docs/",
   "auth": {
     "required": true,
-    "type": "api_key",
-    "notes": "Send the key as `Authorization: Bearer <key>`. Sign up at allratestoday.com for a free-tier key; historical data needs a paid plan."
+    "type": "bearer",
+    "notes": "Send the key as `Authorization: Bearer <key>`. The free key is for personal, non-commercial use, its usage is a lifetime total that never resets, and historical data needs a paid plan. Only /symbols is keyless."
   },
   "endpoints": [
     {
@@ -36,6 +36,6 @@
   "tags": ["currency", "exchange-rates", "forex", "central-bank", "finance"],
   "cors": "no",
   "https": true,
-  "pricing": "freemium",
+  "pricing": "trial",
   "addedAt": "2026-12-12"
 }
