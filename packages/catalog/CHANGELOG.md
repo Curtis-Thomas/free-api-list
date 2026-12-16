@@ -1,5 +1,11 @@
 # @free-api-list/catalog
 
+## 0.1.1
+
+### Patch Changes
+
+- [#242](https://github.com/Curtis-Thomas/free-api-list/pull/242) [`13b4aa2`](https://github.com/Curtis-Thomas/free-api-list/commit/13b4aa2321d57dc2c4f37e697eda50efeaf40a67) Thanks [@dipesh-singh07](https://github.com/dipesh-singh07)! - Add npm search keywords.
+
 ## 0.1.0
 
 ### Minor Changes
