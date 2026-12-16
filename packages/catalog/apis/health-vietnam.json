@@ -1,0 +1,48 @@
+{
+  "id": "health-vietnam",
+  "name": "Health Vietnam",
+  "description": "Evidence-based medical reference search, 2-level clinical knowledge graph, and 13 WHO Asia-Pacific health metric calculators across 8 live languages (vi, en, zh, th, id, lo, km, my) with zero-auth CORS-enabled JSON endpoints and OpenAPI 3.1 spec.",
+  "category": "health",
+  "difficulty": "beginner",
+  "baseUrl": "https://healthvietnam.com",
+  "documentationUrl": "https://healthvietnam.com/en/ai-agent",
+  "auth": {
+    "required": false,
+    "type": "none",
+    "notes": "No API key or signup required; public read-only endpoints with OpenAPI 3.1 spec at /openapi.json and Remote MCP at /mcp."
+  },
+  "endpoints": [
+    {
+      "path": "/api/search.json?q=diabetes&lang=en",
+      "method": "GET",
+      "description": "Search evidence-based health articles and return structured JSON results with canonical URLs"
+    },
+    {
+      "path": "/api/suggest.json?q=diabetes&lang=en",
+      "method": "GET",
+      "description": "Autocomplete specialties, topics, and medical articles by query and language"
+    },
+    {
+      "path": "/api/tools/catalog.json?lang=en",
+      "method": "GET",
+      "description": "List clinical calculators, formula versions, and input schemas"
+    },
+    {
+      "path": "/ask?query=diabetes&lang=en&limit=2",
+      "method": "GET",
+      "description": "Natural-language medical retrieval returning Schema.org JSON items"
+    }
+  ],
+  "tags": [
+    "health",
+    "medical",
+    "nutrition",
+    "calculators",
+    "multilingual",
+    "mcp"
+  ],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-14"
+}
