@@ -19,6 +19,9 @@
 
 ## MCP quickstart
 
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=free-api-list&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBmcmVlLWFwaS1saXN0L21jcC1zZXJ2ZXIiXX0%3D)
+[![Install in VS Code](https://img.shields.io/badge/Install%20in-VS%20Code-007ACC?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522free-api-list%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522%2540free-api-list%252Fmcp-server%2522%255D%257D)
+
 Add the server to Claude Code:
 
 ```bash
