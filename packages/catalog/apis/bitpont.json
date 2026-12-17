@@ -1,0 +1,26 @@
+{
+  "id": "bitpont",
+  "name": "Bitpont Public Market Data",
+  "description": "List GMX markets on Arbitrum with token addresses, open interest and observation times for use in DeFi dashboards.",
+  "category": "cryptocurrency",
+  "difficulty": "beginner",
+  "baseUrl": "https://www.bitpont.com/api/v1/read",
+  "documentationUrl": "https://www.bitpont.com/developers/free-access/",
+  "auth": {
+    "required": false,
+    "type": "none",
+    "notes": "Public market reads have per-client and shared rate limits. Respect Retry-After on HTTP 429."
+  },
+  "endpoints": [
+    {
+      "path": "/gmx.markets",
+      "method": "GET",
+      "description": "List GMX markets and their index, long and short token addresses"
+    }
+  ],
+  "tags": ["defi", "gmx", "arbitrum", "market-data"],
+  "cors": "unknown",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-17"
+}
