@@ -1,0 +1,46 @@
+{
+  "id": "rate-api",
+  "name": "Rate-API",
+  "description": "Exchange rates for 160+ currencies, checked hourly: latest rates, conversion, historical rates, time series and fluctuation, as JSON, XML or CSV. Also offers SDKs for JavaScript, Python and PHP and a hosted MCP server for AI agents.",
+  "category": "currency-exchange",
+  "difficulty": "beginner",
+  "baseUrl": "https://rate-api.com/api/v1",
+  "documentationUrl": "https://rate-api.com/docs/api",
+  "auth": {
+    "required": true,
+    "type": "api_key",
+    "notes": "Get a free key at https://rate-api.com/register (no card). Send it as `X-API-Key: <key>` or `Authorization: Bearer <key>`, or put it in the path (`/api/v1/<key>/latest`). The free plan has 2,500 requests a month for latest rates and currency lists; conversion and historical rates need the Pro plan, and new accounts get a 14-day Pro trial. /health needs no key."
+  },
+  "endpoints": [
+    {
+      "path": "/latest?base=USD&symbols=EUR,GBP",
+      "method": "GET",
+      "description": "Get the latest rates for a base currency"
+    },
+    {
+      "path": "/currencies",
+      "method": "GET",
+      "description": "List the supported currency codes and names"
+    },
+    {
+      "path": "/convert?from=USD&to=EUR&amount=100",
+      "method": "GET",
+      "description": "Convert an amount from one currency to another (Pro plan)"
+    },
+    {
+      "path": "/historical?date=2024-01-15&base=USD&symbols=EUR",
+      "method": "GET",
+      "description": "Get the rates for a past date (Pro plan)"
+    },
+    {
+      "path": "/health",
+      "method": "GET",
+      "description": "Check that the API is up (no key needed)"
+    }
+  ],
+  "tags": ["currency", "exchange-rates", "forex", "conversion", "historical", "finance", "mcp"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "freemium",
+  "addedAt": "2026-12-18"
+}
