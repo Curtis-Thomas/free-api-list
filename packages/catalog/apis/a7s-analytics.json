@@ -1,7 +1,7 @@
 {
   "id": "a7s-analytics",
   "name": "A7s Analytics (A7s.ai)",
-  "description": "Read-only web and AI traffic analytics API returning headline metrics, time series, dimensional breakdowns, AI crawler and agent reader stats, realtime activity, and optional Google Search Console, revenue, and Cloudflare edge insights as JSON.",
+  "description": "A read-only API for your own website's traffic analytics: headline metrics, time series, breakdowns by page, source, country or device, and AI crawler and agent visits. You need an A7s.ai account with a tracked site.",
   "category": "development",
   "difficulty": "intermediate",
   "baseUrl": "https://a7s.ai/api",
@@ -9,7 +9,7 @@
   "auth": {
     "required": true,
     "type": "bearer",
-    "notes": "Send a workspace API key as `Authorization: Bearer a7s_...` (created under Settings -> API Keys). Permanent free plan (no credit card; commercial sites allowed, no resale or white-labeling): 5 sites, 100,000 human pageviews/month, 1 active key, and 100 API & MCP queries/month (60 req/10s, 600 req/hr). Paid Indie ($9/mo) and Pro ($19+/mo) plans raise quotas and unlock native payment revenue connectors (/sites/{site_id}/stats/revenue) and Cloudflare edge archiving (/sites/{site_id}/stats/cloudflare). Public dashboards and share links work without an API key; /version is unauthenticated."
+    "notes": "Send a workspace API key as `Authorization: Bearer a7s_...`. Create one in the dashboard under Settings -> API Keys. The free plan needs no credit card and allows 1 active key and 100 API and MCP queries per month. /version needs no key."
   },
   "endpoints": [
     {
@@ -18,24 +18,24 @@
       "description": "List all sites in the authenticated workspace with site ID, domain, name, and timezone"
     },
     {
-      "path": "/sites/{site_id}/stats/top?period=7d",
+      "path": "/sites/{site_id}/stats/top",
       "method": "GET",
-      "description": "Get headline visitors, pageviews, AI visits, AI traffic share, AI-referred visitors, and period comparison"
+      "description": "Get headline visitors, pageviews, AI visits, AI traffic share, AI-referred visitors, and period comparison (e.g. ?period=7d)"
     },
     {
-      "path": "/sites/{site_id}/stats/timeseries?period=30d&metric=pageviews",
+      "path": "/sites/{site_id}/stats/timeseries",
       "method": "GET",
-      "description": "Get hourly, daily, weekly, or monthly time-series points separating human and AI traffic"
+      "description": "Get hourly, daily, weekly, or monthly time-series points separating human and AI traffic (e.g. ?period=30d&metric=pageviews)"
     },
     {
-      "path": "/sites/{site_id}/stats/breakdown?period=7d&dim=page&limit=10",
+      "path": "/sites/{site_id}/stats/breakdown",
       "method": "GET",
-      "description": "Break down traffic by page, source, channel, country, device, browser, OS, or AI agent with optional filters"
+      "description": "Break down traffic by page, source, channel, country, device, browser, OS, or AI agent with optional filters (e.g. ?period=7d&dim=page&limit=10)"
     },
     {
-      "path": "/sites/{site_id}/stats/ai-readers?period=30d",
+      "path": "/sites/{site_id}/stats/ai-readers",
       "method": "GET",
-      "description": "List AI crawlers, fetchers, agents, and bots reading the site with visit counts and pages read"
+      "description": "List AI crawlers, fetchers, agents, and bots reading the site with visit counts and pages read (e.g. ?period=30d)"
     },
     {
       "path": "/version",
