@@ -1,0 +1,45 @@
+{
+  "id": "b2b-influencers",
+  "name": "B2B Influencers",
+  "description": "Search B2B creators, podcasts and newsletters by topic. Look up brands and compare monthly sponsorship activity before shortlisting publications.",
+  "category": "social",
+  "difficulty": "beginner",
+  "baseUrl": "https://b2binfluencer.marketing",
+  "documentationUrl": "https://b2binfluencer.marketing/for-agents/",
+  "auth": {
+    "required": false,
+    "type": "none"
+  },
+  "endpoints": [
+    {
+      "path": "/api/creators",
+      "method": "GET",
+      "description": "Find creator profiles by topic, platform or follower range."
+    },
+    {
+      "path": "/api/publications",
+      "method": "GET",
+      "description": "Search newsletters and podcasts."
+    },
+    {
+      "path": "/api/brands",
+      "method": "GET",
+      "description": "Look up brands mentioned by creators."
+    },
+    {
+      "path": "/api/sponsorship-index",
+      "method": "GET",
+      "description": "Read the monthly sponsorship index."
+    }
+  ],
+  "tags": [
+    "creators",
+    "newsletters",
+    "podcasts",
+    "sponsorships"
+  ],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-21"
+}
