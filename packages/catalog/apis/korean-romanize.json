@@ -1,11 +1,11 @@
 {
   "id": "korean-romanize",
   "name": "Korean Romanize",
-  "description": "Converts Korean Hangul text to the Revised Romanization of Korean (2000) using rule-based liaison and coda handling. The plain POST endpoint needs no key or sign-up; a pay-per-call x402 route is also offered.",
+  "description": "Converts Korean Hangul text to Revised Romanization (2000) with a simple POST. No key or sign-up needed.",
   "category": "text-analysis",
   "difficulty": "beginner",
   "baseUrl": "https://korean-romanize.pages.dev",
-  "documentationUrl": "https://korean-romanize.pages.dev/",
+  "documentationUrl": "https://github.com/GeunwooH/korean-romanize#api-reference",
   "auth": {
     "required": false,
     "type": "none"
@@ -22,15 +22,9 @@
       "description": "Usage and an example request"
     }
   ],
-  "tags": [
-    "korean",
-    "hangul",
-    "romanization",
-    "transliteration",
-    "text"
-  ],
+  "tags": ["korean", "hangul", "romanization", "transliteration", "text"],
   "cors": "no",
   "https": true,
-  "pricing": "freemium",
+  "pricing": "free",
   "addedAt": "2026-12-17"
 }
