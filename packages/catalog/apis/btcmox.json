@@ -27,12 +27,7 @@
       "description": "Estimate a fee in satoshis from vbytes and sat_per_vbyte"
     }
   ],
-  "tags": [
-    "bitcoin",
-    "defi",
-    "funding",
-    "fees"
-  ],
+  "tags": ["bitcoin", "defi", "funding", "fees"],
   "cors": "no",
   "https": true,
   "pricing": "freemium",
