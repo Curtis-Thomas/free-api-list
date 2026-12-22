@@ -1,5 +1,12 @@
 # @free-api-list/mcp-server
 
+## 0.2.2
+
+### Patch Changes
+
+- Updated dependencies [[`83092fe`](https://github.com/Curtis-Thomas/free-api-list/commit/83092fedc5a0bcc7e434b5637f58120fa40ed73c)]:
+  - @free-api-list/catalog@0.1.2
+
 ## 0.2.1
 
 ### Patch Changes
