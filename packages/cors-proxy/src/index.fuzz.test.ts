@@ -1,7 +1,7 @@
 // Property-based (fuzz) tests for the proxy's security boundaries.
 // Whatever the inputs, the proxy must never fetch a host outside the catalog
 // allowlist and must never serve an origin outside ALLOWED_ORIGINS.
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import ALLOWED_HOSTS from "./allowlist.generated.json";
 import worker from "./index.js";
@@ -43,11 +43,11 @@ afterEach(() => {
 });
 
 describe("cors-proxy properties", () => {
-  it("only accepts origins from ALLOWED_ORIGINS", () => {
-    fc.assert(
-      fc.property(
+  it("only accepts origins from ALLOWED_ORIGINS", async () => {
+    await fc.assert(
+      fc.asyncProperty(
         fc.oneof(fc.webUrl(), fc.string(), fc.constantFrom(...ALLOWED_ORIGINS)),
-        (origin) => {
+        async (origin) => {
           expect(isAllowedOrigin(origin)).toBe(ALLOWED_ORIGINS.includes(origin));
         },
       ),
