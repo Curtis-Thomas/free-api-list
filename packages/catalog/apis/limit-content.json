@@ -1,0 +1,34 @@
+{
+  "id": "limit-content",
+  "name": "LiMiT Public Content API",
+  "description": "Read localized LiMiT service descriptions with stable IDs, canonical URLs and Markdown links. Use the paired records to test multilingual retrieval and citation mapping.",
+  "category": "documentation",
+  "difficulty": "beginner",
+  "baseUrl": "https://www.limit.ro/api/v1",
+  "documentationUrl": "https://www.limit.ro/documentatie/api/",
+  "auth": {
+    "required": false,
+    "type": "none"
+  },
+  "endpoints": [
+    {
+      "path": "/ro/services.json",
+      "method": "GET",
+      "description": "List Romanian service records and their Markdown sources."
+    },
+    {
+      "path": "/openapi.json",
+      "method": "GET",
+      "description": "Discover the available content routes and language parameters."
+    }
+  ],
+  "tags": [
+    "markdown",
+    "localization",
+    "documentation"
+  ],
+  "cors": "unknown",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-22"
+}
