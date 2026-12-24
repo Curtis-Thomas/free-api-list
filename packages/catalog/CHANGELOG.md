@@ -1,5 +1,11 @@
 # @free-api-list/catalog
 
+## 0.1.2
+
+### Patch Changes
+
+- [#279](https://github.com/Curtis-Thomas/free-api-list/pull/279) [`83092fe`](https://github.com/Curtis-Thomas/free-api-list/commit/83092fedc5a0bcc7e434b5637f58120fa40ed73c) Thanks [@Curtis-Thomas](https://github.com/Curtis-Thomas)! - Point the AmiiboAPI entry at amiiboapi.org. The original amiiboapi.com API has shut down, and its docs URL now serves unrelated spam.
+
 ## 0.1.1
 
 ### Patch Changes

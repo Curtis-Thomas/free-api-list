@@ -1,6 +1,6 @@
 {
   "name": "@free-api-list/catalog",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "A Zod-validated catalog of free public APIs: the JSON entries, the schema and a loader.",
   "keywords": [
     "free-api",
@@ -79,8 +79,8 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }
 }
