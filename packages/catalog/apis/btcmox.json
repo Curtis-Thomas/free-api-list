@@ -1,11 +1,11 @@
 {
   "id": "btcmox",
   "name": "BTCMox Public Research",
-  "description": "Estimate Bitcoin fees, compare perpetual funding costs and model DeFi collateral risk. Each tool provides example inputs for running a calculation without an API key.",
+  "description": "Estimate Bitcoin transaction fees, compare perpetual funding costs and model DeFi collateral risk from numbers you supply. Each tool includes example inputs and runs without an API key.",
   "category": "cryptocurrency",
   "difficulty": "beginner",
   "baseUrl": "https://www.btcmox.com/api/v1/research",
-  "documentationUrl": "https://www.btcmox.com/api-documentation/#public-research-api",
+  "documentationUrl": "https://www.btcmox.com/api-documentation/#run-research-tools",
   "auth": {
     "required": false,
     "type": "none"
@@ -14,7 +14,7 @@
     {
       "path": "/tools",
       "method": "GET",
-      "description": "Browse research tools by slug, mode and category"
+      "description": "List research tools with their slug, mode and category"
     },
     {
       "path": "/tools/bitcoin-fee-calculator",
@@ -25,6 +25,11 @@
       "path": "/bitcoin-fee",
       "method": "POST",
       "description": "Estimate a fee in satoshis from vbytes and sat_per_vbyte"
+    },
+    {
+      "path": "/tools/{slug}/run",
+      "method": "POST",
+      "description": "Run a research tool on your own inputs"
     }
   ],
   "tags": ["bitcoin", "defi", "funding", "fees"],
