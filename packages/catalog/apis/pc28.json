@@ -1,0 +1,70 @@
+{
+  "id": "pc28",
+  "name": "PC28 Draws",
+  "description": "Canadian PC28 lottery draw data derived from official BCLC Keno draws: 144,000+ historic draws since 2026-01-01, plus sum/size/parity statistics, omission values, streaks and today's counts. New draw every 210 seconds. No API key and CORS is open.",
+  "category": "open-data",
+  "difficulty": "beginner",
+  "baseUrl": "https://pc2f.cc",
+  "documentationUrl": "https://pc2f.cc/docs.html",
+  "auth": {
+    "required": false,
+    "type": "none"
+  },
+  "endpoints": [
+    {
+      "path": "/api/latest",
+      "method": "GET",
+      "description": "Latest draw: issue number, three balls, sum, size/parity, shape and the 20 raw Keno numbers"
+    },
+    {
+      "path": "/api/result",
+      "method": "GET",
+      "description": "Latest draw in compact form (num1, num2, num3, sum, opened_at)"
+    },
+    {
+      "path": "/api/history",
+      "method": "GET",
+      "description": "Draw history, newest first; page with ?before_issue=<issue> and cap rows with ?limit="
+    },
+    {
+      "path": "/api/stats/omit",
+      "method": "GET",
+      "description": "Current omission (time since last hit) value for each size, parity and combination bucket"
+    },
+    {
+      "path": "/api/stats/today",
+      "method": "GET",
+      "description": "Counts per size, parity and combination bucket for today's draws"
+    },
+    {
+      "path": "/api/dragon",
+      "method": "GET",
+      "description": "Streaks currently running, with length and the draws that formed them"
+    },
+    {
+      "path": "/api/trend/{dim}",
+      "method": "GET",
+      "description": "Distribution of a dimension (size, parity, combo) over a rolling window"
+    },
+    {
+      "path": "/api/calc",
+      "method": "GET",
+      "description": "Compute the three balls and derived attributes from 20 Keno numbers: ?numbers=1,2,...,20"
+    },
+    {
+      "path": "/api/export.csv",
+      "method": "GET",
+      "description": "Export draw history as CSV"
+    },
+    {
+      "path": "/api/status",
+      "method": "GET",
+      "description": "Collector status and the current draw cadence"
+    }
+  ],
+  "tags": ["lottery", "open-data", "dataset", "statistics", "realtime", "canada", "keno"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-25"
+}
