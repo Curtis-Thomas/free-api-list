@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import { APIS } from "../data/catalog.js";
@@ -20,5 +20,16 @@ describe("HomePage result count", () => {
     renderHome();
     const status = screen.getByRole("status");
     expect(status).toHaveTextContent(`Showing ${APIS.length} of ${APIS.length} APIs`);
+  });
+
+  it("updates the count after typing in the search box", () => {
+    renderHome();
+    const searchBox = screen.getByLabelText(/search apis/i);
+    for (const value of ["d", "do", "dog"]) {
+      fireEvent.change(searchBox, { target: { value } });
+    }
+    expect(screen.getByRole("status")).not.toHaveTextContent(
+      `Showing ${APIS.length} of ${APIS.length} APIs`,
+    );
   });
 });
