@@ -1,7 +1,7 @@
 {
   "id": "open-meteo-forecast",
   "name": "Open-Meteo Weather Forecast",
-  "description": "Hourly and daily weather forecasts, current conditions and historical weather by latitude and longitude. The public endpoint is free for non-commercial use and needs no API key.",
+  "description": "Hourly and daily weather forecasts and current conditions by latitude and longitude, with up to 92 past days included. The public endpoint is free for non-commercial use and needs no API key.",
   "category": "weather",
   "difficulty": "beginner",
   "baseUrl": "https://api.open-meteo.com/v1",
