@@ -1,0 +1,45 @@
+{
+  "id": "martllm",
+  "name": "MartLLM",
+  "description": "Marketplace of paid image, video, music and speech models over one API. Browsing models and quoting a price are free and keyless; generation spends prepaid credit. A quote returns the maximum cost of the next request.",
+  "category": "art-design",
+  "difficulty": "intermediate",
+  "baseUrl": "https://api.martllm.com/v1",
+  "documentationUrl": "https://martllm.com/docs/quickstart",
+  "auth": {
+    "required": false,
+    "type": "none",
+    "notes": "Model browsing and price quotes need no key. Generating needs a Bearer key from https://martllm.com, sent as Authorization: Bearer mart_... . Credit is prepaid and there is no free tier, so a request fails without balance."
+  },
+  "endpoints": [
+    {
+      "path": "/models",
+      "method": "GET",
+      "description": "List models and their per-request prices, filterable by type",
+      "sampleRequest": "GET https://api.martllm.com/v1/models?type=video"
+    },
+    {
+      "path": "/quote",
+      "method": "POST",
+      "description": "Quote the maximum cost in USD of one request before making it. Free. The same check is also available by adding \"validate\": true to any media request",
+      "sampleRequest": "{\"model\": \"...\", \"prompt\": \"a red bicycle\"}"
+    },
+    {
+      "path": "/images/generations",
+      "method": "POST",
+      "description": "Generate an image; pass the quoted ceiling back as max_cost to bound the spend",
+      "sampleRequest": "{\"model\": \"...\", \"prompt\": \"a red bicycle\", \"max_cost\": 0.04, \"validate\": true}"
+    }
+  ],
+  "tags": [
+    "image-generation",
+    "video-generation",
+    "text-to-speech",
+    "music",
+    "pricing"
+  ],
+  "cors": "unknown",
+  "https": true,
+  "pricing": "freemium",
+  "addedAt": "2026-12-25"
+}
