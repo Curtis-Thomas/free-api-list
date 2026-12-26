@@ -1,0 +1,32 @@
+{
+  "id": "tovahub-vps",
+  "name": "TovaHub VPS Catalog",
+  "description": "Compare VPS prices and availability by region, then check which networks support USDC or USDT deposits. The lookups are free, while renting a server requires a separate paid order.",
+  "category": "cloud",
+  "difficulty": "beginner",
+  "baseUrl": "https://tovahub.com/api/v1",
+  "documentationUrl": "https://tovahub.com/docs/api/",
+  "auth": { "required": false, "type": "none" },
+  "endpoints": [
+    {
+      "path": "/regions",
+      "method": "GET",
+      "description": "List region codes and labels for filtering plans"
+    },
+    {
+      "path": "/plans",
+      "method": "GET",
+      "description": "Read CPU, memory and stock by plan. Pass a region code to narrow the results. monthlyPrice is in USD and periods[].usdAmount is the full term in cents. A lookup does not reserve stock."
+    },
+    {
+      "path": "/deposits",
+      "method": "GET",
+      "description": "List supported tokens per network. Check the token on the chosen network before funding an account."
+    }
+  ],
+  "tags": ["vps", "cloud", "pricing", "stablecoins", "usdt", "usdc"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-26"
+}
