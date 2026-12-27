@@ -1,0 +1,41 @@
+{
+  "id": "allratestoday",
+  "name": "AllRatesToday",
+  "description": "Exchange rates for 160+ currencies, plus the official rate tables of central banks and tax authorities (ECB, Bank of England, HMRC and others) with publication dates.",
+  "category": "currency-exchange",
+  "difficulty": "intermediate",
+  "baseUrl": "https://allratestoday.com/api/v1",
+  "documentationUrl": "https://allratestoday.com/docs/",
+  "auth": {
+    "required": true,
+    "type": "bearer",
+    "notes": "Send the key as `Authorization: Bearer <key>`. The free key is for personal, non-commercial use, its usage is a lifetime total that never resets, and historical data needs a paid plan. Only /symbols is keyless."
+  },
+  "endpoints": [
+    {
+      "path": "/rates?source=USD&target=EUR,GBP",
+      "method": "GET",
+      "description": "Get the latest rates from a source currency to one or more targets"
+    },
+    {
+      "path": "/central-bank/ecb/latest",
+      "method": "GET",
+      "description": "Get the latest official rate table of a central bank or tax authority"
+    },
+    {
+      "path": "/central-banks",
+      "method": "GET",
+      "description": "List the supported central banks and tax authorities"
+    },
+    {
+      "path": "/symbols",
+      "method": "GET",
+      "description": "List the supported currency codes and names"
+    }
+  ],
+  "tags": ["currency", "exchange-rates", "forex", "central-bank", "finance"],
+  "cors": "no",
+  "https": true,
+  "pricing": "trial",
+  "addedAt": "2026-12-12"
+}

@@ -165,6 +165,6 @@ When a change makes a doc wrong, fix the doc in the same PR. Each fact lives in 
 
 ## Architecture in one paragraph
 
-`catalog` (JSON + Zod schema + loader) → consumed by `web` (static site on GitHub Pages, imports the JSON at build time via `import.meta.glob`), `mcp-server` (stdio MCP server on npm, loads the catalog at startup; tools `list_apis`, `search_apis`, `get_api`, `suggest_apis_for_task`) and `cors-proxy` (Cloudflare Worker, host allowlist generated from the catalog). Diagram and rationale: [`docs/explanation/architecture.md`](./docs/explanation/architecture.md).
+`catalog` (JSON + Zod schema + loader) → consumed by `web` (static site on GitHub Pages, imports the JSON at build time via `import.meta.glob`), `mcp-server` (stdio MCP server on npm, loads the catalog at startup; tools `list_apis`, `search_apis`, `get_api`, `suggest_apis_for_task`, `random_api`) and `cors-proxy` (Cloudflare Worker, host allowlist generated from the catalog). Diagram and rationale: [`docs/explanation/architecture.md`](./docs/explanation/architecture.md).
 
 If you're about to add something that pulls catalog data from outside the `catalog` package, stop and put it in the catalog instead. The whole design depends on one source of truth.

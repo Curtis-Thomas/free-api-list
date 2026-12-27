@@ -8,7 +8,7 @@
 
 **A community-maintained catalog of free public APIs: browse it, try any endpoint in your browser, or hand it to your AI coding agent.**
 
-**Live site: <https://curtis-thomas.github.io/free-api-list/>** (live once GitHub Pages is enabled for the repo)
+**Live site: <https://curtis-thomas.github.io/free-api-list/>**
 
 [![The Free API List home page: a searchable grid of API cards with category and difficulty filters](./docs/assets/screenshot-home.png)](https://curtis-thomas.github.io/free-api-list/)
 
@@ -18,6 +18,9 @@
 - **Trust the data.** Every entry is a JSON file validated by a Zod schema in CI, and a weekly health check flags dead links and CORS drift.
 
 ## MCP quickstart
+
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=free-api-list&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBmcmVlLWFwaS1saXN0L21jcC1zZXJ2ZXIiXX0%3D)
+[![Install in VS Code](https://img.shields.io/badge/Install%20in-VS%20Code-007ACC?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522free-api-list%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522%2540free-api-list%252Fmcp-server%2522%255D%257D)
 
 Add the server to Claude Code:
 
@@ -39,8 +42,6 @@ Or add it to any MCP client's config:
 ```
 
 Then ask things like *"What free weather APIs are in the catalog?"* or *"Suggest 3 APIs I could use for a generative-art project."* The tools are `list_apis`, `search_apis`, `get_api`, `random_api` and `suggest_apis_for_task` ([reference](./docs/reference/mcp-tools.md)). Requires Node.js 24 or later.
-
-The first npm release is pending. Until it lands, run the server from a clone with `pnpm --filter @free-api-list/mcp-server start`.
 
 ## What's in the box
 

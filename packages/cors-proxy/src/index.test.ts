@@ -22,7 +22,7 @@ describe("cors-proxy redirects", () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(redirectTo("https://evil.example/steal"));
     vi.stubGlobal("fetch", fetchMock);
 
-    const res = await worker.fetch(proxyRequest("https://amiiboapi.com/api/"));
+    const res = await worker.fetch(proxyRequest("https://amiiboapi.org/api/"));
 
     expect(res.status).toBe(403);
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -35,12 +35,12 @@ describe("cors-proxy redirects", () => {
       .mockResolvedValueOnce(new Response('{"ok":true}', { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);
 
-    const res = await worker.fetch(proxyRequest("https://amiiboapi.com/api/"));
+    const res = await worker.fetch(proxyRequest("https://amiiboapi.org/api/"));
 
     expect(res.status).toBe(200);
     expect(await res.text()).toBe('{"ok":true}');
     expect(fetchMock).toHaveBeenLastCalledWith(
-      "https://amiiboapi.com/api/amiibo/",
+      "https://amiiboapi.org/api/amiibo/",
       expect.anything(),
     );
   });
