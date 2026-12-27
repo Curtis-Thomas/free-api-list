@@ -1,0 +1,41 @@
+{
+  "id": "equibles",
+  "name": "Equibles",
+  "description": "Company filings, financial statements, insider trades and 13F institutional holdings for US-listed stocks, looked up by ticker. Useful for stock research scripts and AI agents that work from reported figures.",
+  "category": "finance",
+  "difficulty": "intermediate",
+  "baseUrl": "https://api.equibles.com/v1",
+  "documentationUrl": "https://equibles.com/docs/api",
+  "auth": {
+    "required": true,
+    "type": "bearer",
+    "notes": "Send the key as `Authorization: Bearer <key>`. Create a free account at https://equibles.com and get a key under Dashboard > API keys, no credit card needed. The free plan allows 100 requests a day and is for your own research; showing the data to other people needs a paid plan."
+  },
+  "endpoints": [
+    {
+      "path": "/stocks/{ticker}/filings",
+      "method": "GET",
+      "description": "List a company's filings, newest first. Filter with the documentType, startDate and endDate query parameters."
+    },
+    {
+      "path": "/stocks/{ticker}/financial-statements/{statement}",
+      "method": "GET",
+      "description": "Get one statement for one fiscal period. statement is income, balance or cashflow; the year and period query parameters pick the period."
+    },
+    {
+      "path": "/stocks/{ticker}/insider-transactions",
+      "method": "GET",
+      "description": "List the trades a company's insiders reported, newest first"
+    },
+    {
+      "path": "/stocks/{ticker}/institutional-holders",
+      "method": "GET",
+      "description": "List the institutions that hold a stock, from their 13F filings, largest first"
+    }
+  ],
+  "tags": ["stocks", "sec-filings", "financial-statements", "insider-trading", "13f"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "freemium",
+  "addedAt": "2026-12-27"
+}
