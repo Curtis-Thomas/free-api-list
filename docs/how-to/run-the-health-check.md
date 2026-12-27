@@ -30,7 +30,7 @@ Open `packages/catalog/health/health-report.md`. Each row is one finding:
 
 | Finding | Meaning |
 | --- | --- |
-| `base-url-down` | `baseUrl` returned a 5xx, timed out or didn't resolve. A 4xx counts as alive, because API roots often answer 401, 403 or 404. |
+| `base-url-down` | `baseUrl` returned a 5xx, timed out or didn't resolve. A 4xx counts as alive, because API roots often answer 401, 403 or 404. So does an entry whose first GET endpoint without parameters returns a 2xx. |
 | `documentation-down` | `documentationUrl` returned 404 or 410, a 5xx, timed out or didn't resolve. |
 | `cors-mismatch` | The entry's `cors` value disagrees with what a request from `https://curtis-thomas.github.io` received. |
 
