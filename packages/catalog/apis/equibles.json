@@ -9,7 +9,7 @@
   "auth": {
     "required": true,
     "type": "bearer",
-    "notes": "Send the key as `Authorization: Bearer <key>`. Create a free account at https://equibles.com and get a key under Dashboard > API keys, no credit card needed. The free plan allows 100 requests a day and is for your own research; showing the data to other people needs the Pro plan. Businesses can use it only while revenue plus funding over the past 12 months is below US$250,000."
+    "notes": "Send the key as `Authorization: Bearer <key>`. Create a free account at https://equibles.com and get a key under Dashboard > API keys, no credit card needed. The free plan allows 100 requests a day and is for your own research; showing the data to other people needs the Pro plan. Businesses can use the Free, Plus and Pro plans only while revenue plus funding over the past 12 months is below US$250,000; above that they need an Enterprise agreement."
   },
   "endpoints": [
     {
