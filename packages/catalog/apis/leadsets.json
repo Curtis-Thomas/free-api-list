@@ -1,0 +1,32 @@
+{
+  "id": "leadsets",
+  "name": "Leadsets",
+  "description": "B2B contact and company data API and hosted remote MCP server for people and company search, contact enrichment, email verification, and website scraping. Free tier includes 1,000 free enrichments plus 100 free search records with no card required.",
+  "category": "business",
+  "difficulty": "beginner",
+  "baseUrl": "https://mcp.leadsets.ai",
+  "documentationUrl": "https://www.leadsets.ai/docs/mcp",
+  "auth": {
+    "required": true,
+    "type": "bearer",
+    "notes": "Authenticate with a Leadsets API key from https://www.leadsets.ai/signup. Free tier includes 1,000 free enrichments plus 100 free search records with no credit card required."
+  },
+  "endpoints": [
+    {
+      "path": "/",
+      "method": "POST",
+      "description": "Remote MCP server endpoint for B2B people search, company search, contact enrichment, email verification, and website scraping"
+    }
+  ],
+  "tags": [
+    "b2b",
+    "enrichment",
+    "contacts",
+    "email-verification",
+    "mcp"
+  ],
+  "cors": "unknown",
+  "https": true,
+  "pricing": "freemium",
+  "addedAt": "2026-12-28"
+}
