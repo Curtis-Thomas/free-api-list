@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Read-only data gathering for the /today skill.
 //
-//   node .claude/skills/today/gather.mjs                 # gh pr/issue/run/repo only
+//   node .claude/skills/today/gather.mjs                 # gh pr/issue/discussion/run/repo only
 //   node .claude/skills/today/gather.mjs --api           # also GET-only `gh api` calls (security, traffic)
 //   node .claude/skills/today/gather.mjs --commit-snapshot  # promote current-run.json to last-run.json
 //
@@ -323,6 +323,94 @@ async function gatherIssues(repo, owner, lastRunAt) {
         issue.author === owner,
     ),
     all: slim,
+  };
+}
+
+// Open discussions where someone other than the maintainer had the last word.
+// Each comment thread is checked on its own, so answering one doesn't hide another.
+// A later top-level comment by the maintainer counts as answering everything before it.
+function findWaiting(discussion, comments, owner) {
+  const isOwner = (item) => item.author?.login === owner;
+  const isBot = (item) =>
+    /\[bot\]$|^(app\/|github-actions$|dependabot$)/.test(item.author?.login ?? "");
+  const time = (item) => Date.parse(item.createdAt);
+  const lastOwnerComment = Math.max(0, ...comments.filter(isOwner).map(time));
+  const ownerReplied =
+    lastOwnerComment > 0 ||
+    comments.some((comment) => (comment.replies?.nodes ?? []).some(isOwner));
+  const waiting = [];
+  if (!isOwner(discussion) && !isBot(discussion) && !ownerReplied) {
+    waiting.push({ item: discussion, type: "post" });
+  }
+  for (const comment of comments) {
+    const thread = [comment, ...(comment.replies?.nodes ?? [])]
+      .filter((item) => !isBot(item))
+      .sort((a, b) => time(a) - time(b));
+    const last = thread.at(-1);
+    if (last && !isOwner(last) && time(last) > lastOwnerComment) {
+      waiting.push({ item: last, type: last === comment ? "comment" : "reply" });
+    }
+  }
+  return waiting
+    .sort((a, b) => time(a.item) - time(b.item))
+    .map(({ item, type }) => ({
+      type,
+      author: item.author?.login ?? "unknown",
+      ageDays: ageDays(item.createdAt),
+      url: item.url,
+      excerpt: (item.body ?? "").replace(/\s+/g, " ").trim().slice(0, 200),
+    }));
+}
+
+async function gatherDiscussions(repo, owner) {
+  const list = await ghJson("discussion list", [
+    "discussion",
+    "list",
+    "--repo",
+    repo,
+    "--state",
+    "open",
+    "--limit",
+    "50",
+    "--json",
+    "number,title,author,createdAt,updatedAt,category,answered,body,url",
+  ]);
+  if (isUnavailable(list)) return { status: "unavailable", reason: list.reason };
+  const all = await Promise.all(
+    list.discussions.map(async (discussion) => {
+      const detail = await ghJson(`discussion #${discussion.number} comments`, [
+        "discussion",
+        "view",
+        String(discussion.number),
+        "--repo",
+        repo,
+        "--limit",
+        "100",
+        "--json",
+        "comments",
+      ]);
+      const failed = isUnavailable(detail);
+      return {
+        number: discussion.number,
+        title: discussion.title,
+        author: discussion.author?.login ?? "unknown",
+        url: discussion.url,
+        category: discussion.category?.name ?? null,
+        answered: discussion.answered,
+        ageDays: ageDays(discussion.createdAt),
+        updatedDaysAgo: ageDays(discussion.updatedAt),
+        comments: failed ? null : detail.comments.totalCount,
+        waiting: failed ? null : findWaiting(discussion, detail.comments.nodes, owner),
+      };
+    }),
+  );
+  return {
+    status: "ok",
+    open: list.totalCount,
+    needsReply: all
+      .filter((discussion) => discussion.waiting?.length)
+      .sort((a, b) => b.waiting[0].ageDays - a.waiting[0].ageDays),
+    all: all.map(({ waiting, ...rest }) => rest),
   };
 }
 
@@ -714,15 +802,18 @@ async function main() {
   const owner = repo.split("/")[0];
   const previous = await readJson(LAST_RUN);
 
-  const [prs, issues, mainHealth, catalogHealth, counts, npm, api] = await Promise.all([
-    gatherPrs(repo, owner),
-    gatherIssues(repo, owner, previous?.generatedAt),
-    gatherMainHealth(repo),
-    gatherCatalogHealth(repo),
-    gatherCounts(repo),
-    gatherNpm(),
-    gatherApi(repo),
-  ]);
+  const [prs, issues, discussions, mainHealth, catalogHealth, counts, npm, api] = await Promise.all(
+    [
+      gatherPrs(repo, owner),
+      gatherIssues(repo, owner, previous?.generatedAt),
+      gatherDiscussions(repo, owner),
+      gatherMainHealth(repo),
+      gatherCatalogHealth(repo),
+      gatherCounts(repo),
+      gatherNpm(),
+      gatherApi(repo),
+    ],
+  );
 
   const result = {
     ok: true,
@@ -734,6 +825,7 @@ async function main() {
     mainHealth,
     prs,
     issues,
+    discussions,
     catalogHealth,
     stats: { counts, traffic: api.traffic, npm },
     errors,

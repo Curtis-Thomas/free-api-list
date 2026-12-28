@@ -41,14 +41,14 @@ All three skills set `disable-model-invocation: true`, so only a person typing t
 
 | Skill | File | Argument | Pre-approved tools (`allowed-tools`) |
 | --- | --- | --- | --- |
-| `/today` | [`today/SKILL.md`](../../.claude/skills/today/SKILL.md), helper [`gather.mjs`](../../.claude/skills/today/gather.mjs) | `[noapi]` | `node .claude/skills/today/gather.mjs` (with and without `--commit-snapshot`), `gh pr view`, `gh pr diff`, `gh pr checks`, `gh issue view`, `gh run view` |
+| `/today` | [`today/SKILL.md`](../../.claude/skills/today/SKILL.md), helper [`gather.mjs`](../../.claude/skills/today/gather.mjs) | `[noapi]` | `node .claude/skills/today/gather.mjs` (with and without `--commit-snapshot`), `gh pr view`, `gh pr diff`, `gh pr checks`, `gh issue view`, `gh discussion view`, `gh run view` |
 | `/qa` | [`qa/SKILL.md`](../../.claude/skills/qa/SKILL.md) | `[focus area]` | `pnpm install`, `lint`, `typecheck`, `validate`, `test`, `build`, `test:e2e`; `git status`, `git diff`, `git branch`, `git log` |
 | `/wrap` | [`wrap/SKILL.md`](../../.claude/skills/wrap/SKILL.md) | `[note for tomorrow]` | `node .claude/skills/today/gather.mjs --commit-snapshot`; `git status`, `git branch`, `git log`, `git fetch --prune`, `git switch main`, `git pull --ff-only`; `gh pr view`, `gh pr checks`, `gh issue view`, `gh run list` |
 
 ### `/today`
 
 - **Steps:** gather (read-only, one `gather.mjs` call) → prioritize → brief (one screen) → dispatch agents on `go` → confirm each outward action → wrap.
-- **Priority order (fixed):** 1 security alerts, 2 broken `main` or deploy, 3 human PRs (first-time contributors first, then oldest), 4 untriaged issues, 5 Dependabot PRs (green patch/minor batched), 6 catalog-health regressions, 7 roadmap and good-first-issue grooming, 8 stats.
+- **Priority order (fixed):** 1 security alerts, 2 broken `main` or deploy, 3 human PRs (first-time contributors first, then oldest), 4 untriaged issues, 5 discussions waiting for a reply, 6 Dependabot PRs (green patch/minor batched), 7 catalog-health regressions, 8 roadmap and good-first-issue grooming, 9 stats.
 - **Replies:** `go`, `go 2,3`, `details 3`, free-text plan edits, `stop`/`wrap`; then `A1,A2`, `all` or `none` for outward actions.
 - **State:** `.claude/today/current-run.json`, `last-run.json` and `drafts/` (gitignored).
 - **`gather.mjs` flags:** none (no `gh api`), `--api` (adds GET-only `gh api` calls for security alerts and traffic; prompts because `gh api` is under `ask`), `--commit-snapshot` (promotes `current-run.json` to `last-run.json`), `--repo <owner/name>`.
@@ -70,5 +70,5 @@ All three skills set `disable-model-invocation: true`, so only a person typing t
 ## Permissions (`.claude/settings.json`)
 
 - **allow:** `pnpm validate`, `typecheck`, `lint`, `test`, `build`, `test:e2e`, `format`, `install`; read-only `gh pr`/`gh issue`/`gh run` list and view commands; `git status`, `diff`, `log`, `show`, `branch`.
-- **ask:** `gh api`; `gh pr merge|close|comment|review|edit|create`; `gh issue close|comment|edit|create`; `gh release`; `gh repo edit`; `git push`; `npm publish`; `pnpm publish`.
+- **ask:** `gh api`; `gh pr merge|close|comment|review|edit|create`; `gh issue close|comment|edit|create`; `gh discussion comment`; `gh release`; `gh repo edit`; `git push`; `npm publish`; `pnpm publish`.
 - **deny:** reading `.env`, `.env.*`, `**/*.pem`, `.dev.vars`.
