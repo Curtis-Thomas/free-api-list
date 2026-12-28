@@ -31,5 +31,6 @@ describe("HomePage result count", () => {
     expect(screen.getByRole("status")).not.toHaveTextContent(
       `Showing ${APIS.length} of ${APIS.length} APIs`,
     );
+    expect(searchBox).toHaveValue("dog");
   });
 });
