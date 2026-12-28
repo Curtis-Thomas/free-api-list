@@ -1,0 +1,31 @@
+{
+  "id": "agent-parts",
+  "name": "Agent Parts",
+  "description": "Find tools for AI agents by task, interface or access requirements. Read a product profile to see how to connect it, when the entry was checked and where the vendor documents it.",
+  "category": "development",
+  "difficulty": "beginner",
+  "baseUrl": "https://agentparts.dev/api/v1",
+  "documentationUrl": "https://agentparts.dev/data/",
+  "auth": {
+    "required": false,
+    "type": "none",
+    "notes": "REST and MCP share a limit of 120 requests per minute per IP address. On HTTP 429, wait 60 seconds before retrying."
+  },
+  "endpoints": [
+    {
+      "path": "/tools?category=mcp&auth=oauth&permission=optional&pairing=same&limit=3",
+      "method": "GET",
+      "description": "Find MCP servers with OAuth and a read-only option on the same connection"
+    },
+    {
+      "path": "/tools/github-mcp",
+      "method": "GET",
+      "description": "Read the GitHub MCP Server profile by slug, including links to its documentation"
+    }
+  ],
+  "tags": ["developer-tools", "ai-agents", "mcp", "directory"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-28"
+}
