@@ -137,11 +137,11 @@ export function HomePage() {
         ))}
       </Stack>
 
-              <Typography variant="caption" role="status" sx={{ color: theme.palette.text.secondary }}>
+      <Typography variant="caption" role="status" sx={{ color: theme.palette.text.secondary }}>
         Showing {filtered.length} of {APIS.length} APIs
       </Typography>
 
-<Grid container spacing={2} sx={{ marginTop: 1 }}>
+            <Grid container spacing={2} sx={{ marginTop: 1 }}>
         {filtered.map((api) => (
           <Grid key={api.id} size={{ xs: 12, sm: 6 }}>
             <ApiCard api={api} />
