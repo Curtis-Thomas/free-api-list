@@ -39,6 +39,7 @@
       "Bash(gh issue comment *)",
       "Bash(gh issue edit *)",
       "Bash(gh issue create *)",
+      "Bash(gh discussion comment *)",
       "Bash(gh release *)",
       "Bash(gh repo edit *)",
       "Bash(git push *)",
