@@ -1,0 +1,72 @@
+{
+  "id": "korea-public-events",
+  "name": "Korea Public Events",
+  "description": "Daily-updated list and keyless JSON API of Korean public institution giveaway events, including quizzes, surveys and gifticons, with deadlines, verified answers and guides. No API key or sign-up needed, and browser calls are allowed.",
+  "category": "events",
+  "difficulty": "beginner",
+  "baseUrl": "https://maldives7700-commits.github.io",
+  "documentationUrl": "https://maldives7700-commits.github.io/openapi.json",
+  "auth": {
+    "required": false,
+    "type": "none"
+  },
+  "endpoints": [
+    {
+      "path": "/api/v1/index.json",
+      "method": "GET",
+      "description": "API manifest with dataset counts and links to every endpoint"
+    },
+    {
+      "path": "/api/v1/events.json",
+      "method": "GET",
+      "description": "All open giveaway events with deadlines and a sponsored object"
+    },
+    {
+      "path": "/api/v1/events-closing-7d.json",
+      "method": "GET",
+      "description": "Events closing within seven days"
+    },
+    {
+      "path": "/api/v1/events-login-free.json",
+      "method": "GET",
+      "description": "Events that can be entered without a login"
+    },
+    {
+      "path": "/api/v1/events-answers.json",
+      "method": "GET",
+      "description": "Open quiz events whose answers are confirmed, with the answers"
+    },
+    {
+      "path": "/api/v1/guides.json",
+      "method": "GET",
+      "description": "Lightweight index of event guides"
+    },
+    {
+      "path": "/api/v1/guides-en.json",
+      "method": "GET",
+      "description": "English guides with metadata, URLs and summaries"
+    },
+    {
+      "path": "/api/v1/guides-life.json",
+      "method": "GET",
+      "description": "Living and money-saving guides with metadata, URLs and summaries"
+    },
+    {
+      "path": "/api/v1/holidays-2026-2027.json",
+      "method": "GET",
+      "description": "South Korean public holidays and substitute holidays for 2026-2027"
+    }
+  ],
+  "tags": [
+    "korea",
+    "events",
+    "giveaways",
+    "public-data",
+    "open-data",
+    "llms-txt"
+  ],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-29"
+}
