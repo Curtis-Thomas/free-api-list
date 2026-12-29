@@ -1,0 +1,25 @@
+{
+  "id": "fbatchex",
+  "name": "FbatchEx",
+  "description": "Test BTC/USDT limit orders on a pilot exchange with test money only. Trades in each half-second batch clear at one price.",
+  "category": "cryptocurrency",
+  "difficulty": "advanced",
+  "baseUrl": "https://pilot.fbatchex.com/v1",
+  "documentationUrl": "https://pilot.fbatchex.com/docs/",
+  "auth": {
+    "required": true,
+    "type": "api_key",
+    "notes": "GET /markets is public. Trading requires email sign-up, an authenticator app and a trade key created on the site. Sign requests with HMAC-SHA256. Limit 20 requests per second per account."
+  },
+  "endpoints": [
+    { "path": "/markets", "method": "GET", "description": "Read the reference price, order limits and batch interval without a key" },
+    { "path": "/faucet", "method": "POST", "description": "Claim daily test funds" },
+    { "path": "/orders", "method": "POST", "description": "Submit a limit order" },
+    { "path": "/history", "method": "GET", "description": "Read account events and fills using from_gen and from_seq" }
+  ],
+  "tags": ["btc", "usdt", "paper-trading", "batch-auctions"],
+  "cors": "no",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-29"
+}
