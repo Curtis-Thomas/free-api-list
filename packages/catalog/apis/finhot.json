@@ -1,0 +1,56 @@
+{
+  "id": "finhot",
+  "name": "FinHot",
+  "description": "Read bilingual (English and Chinese) financial news clustered by story across 27 primary regulatory filings and financial wires, along with multi-source hot topics and daily, weekly, and monthly market briefings. Anonymous read-only JSON access with no API key required; summaries are AI-assisted and link back to original sources.",
+  "category": "finance",
+  "difficulty": "beginner",
+  "baseUrl": "https://finhot.wangdada8208.xyz/api/v1",
+  "documentationUrl": "https://finhot.wangdada8208.xyz/en/agent",
+  "auth": {
+    "required": false,
+    "type": "none"
+  },
+  "endpoints": [
+    {
+      "path": "/items?window=24h&lang=en",
+      "method": "GET",
+      "description": "List recent public financial news items and clustered stories"
+    },
+    {
+      "path": "/hot-topics?lang=en",
+      "method": "GET",
+      "description": "List current multi-source hot financial topics"
+    },
+    {
+      "path": "/dailies/latest?lang=en",
+      "method": "GET",
+      "description": "Get the latest daily financial briefing"
+    },
+    {
+      "path": "/weeklies/latest?lang=en",
+      "method": "GET",
+      "description": "Get the latest weekly market briefing"
+    },
+    {
+      "path": "/monthlies/latest?lang=en",
+      "method": "GET",
+      "description": "Get the latest monthly market briefing"
+    },
+    {
+      "path": "/agent/search?q=fed&lang=en",
+      "method": "GET",
+      "description": "Search FinHot coverage and return an agent-friendly Markdown response"
+    }
+  ],
+  "tags": [
+    "finance",
+    "news",
+    "markets",
+    "bilingual",
+    "briefings"
+  ],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-29"
+}
