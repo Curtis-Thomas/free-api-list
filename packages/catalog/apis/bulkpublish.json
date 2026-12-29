@@ -1,0 +1,57 @@
+{
+  "id": "bulkpublish",
+  "name": "BulkPublish",
+  "description": "Schedule, publish and manage social media posts across 15 networks, including Instagram, TikTok, LinkedIn, YouTube, X, Facebook and Bluesky, from one REST API. Use it to create and schedule posts, upload media, list connected channels and read post analytics.",
+  "category": "social",
+  "difficulty": "intermediate",
+  "baseUrl": "https://app.bulkpublish.com",
+  "documentationUrl": "https://app.bulkpublish.com/docs",
+  "auth": {
+    "required": true,
+    "type": "bearer",
+    "notes": "Requires a BulkPublish account and an API key from the API page in the app, sent as `Authorization: Bearer <key>`. The free plan includes API access at 10 requests a day; paid plans raise the limits."
+  },
+  "endpoints": [
+    {
+      "path": "/api/posts",
+      "method": "GET",
+      "description": "List posts"
+    },
+    {
+      "path": "/api/posts",
+      "method": "POST",
+      "description": "Create a draft, scheduled or immediate post"
+    },
+    {
+      "path": "/api/posts/{id}",
+      "method": "GET",
+      "description": "Get a post"
+    },
+    {
+      "path": "/api/channels",
+      "method": "GET",
+      "description": "List connected social media channels"
+    },
+    {
+      "path": "/api/media",
+      "method": "POST",
+      "description": "Upload a media file"
+    },
+    {
+      "path": "/api/platforms",
+      "method": "GET",
+      "description": "List supported platforms and their availability"
+    }
+  ],
+  "tags": [
+    "social-media",
+    "scheduling",
+    "publishing",
+    "analytics",
+    "marketing"
+  ],
+  "cors": "yes",
+  "https": true,
+  "pricing": "freemium",
+  "addedAt": "2026-12-29"
+}
