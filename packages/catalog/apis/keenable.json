@@ -1,0 +1,26 @@
+{
+  "id": "keenable",
+  "name": "Keenable",
+  "description": "Web search API built for AI agents. Search returns ranked results with titles, URLs and text snippets from Keenable's own web index, so an app or agent can look things up on the live web with one request.",
+  "category": "development",
+  "difficulty": "beginner",
+  "baseUrl": "https://api.keenable.ai",
+  "documentationUrl": "https://docs.keenable.ai",
+  "auth": {
+    "required": false,
+    "type": "none",
+    "notes": "No key needed on the /public endpoints: name your app in the X-Keenable-Title header or the keenable_title query parameter. Keyless calls share a per-IP rate limit. A free API key (X-API-Key header, from app.keenable.ai) gives your organization its own rate limit and 100,000 free requests a month, then $4 per 1,000; keyed calls go to /v1/search instead. Requests are logged under the default data policy, with or without a key."
+  },
+  "endpoints": [
+    {
+      "path": "/v1/search/public?query=open%20source%20web%20search&keenable_title=free-api-list",
+      "method": "GET",
+      "description": "Search the web without a key and get ranked results with titles, URLs and snippets"
+    }
+  ],
+  "tags": ["search", "web-search", "ai-agents", "llm"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-14"
+}

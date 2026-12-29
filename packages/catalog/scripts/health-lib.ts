@@ -134,6 +134,15 @@ export function compareCors(declared: Cors, observed: ObservedCors): string | nu
     : "catalog says `cors: yes` but the API sent no usable Access-Control-Allow-Origin for the site origin";
 }
 
+/** A working endpoint means the API is alive, even if nothing is served at its base path. */
+export function withEndpointFallback(baseUrl: UrlCheck, probe: CorsProbe | null): UrlCheck {
+  const { status } = probe ?? { status: null };
+  if (baseUrl.outcome !== "down" || status === null || status < 200 || status >= 300) {
+    return baseUrl;
+  }
+  return { ...baseUrl, outcome: "degraded" };
+}
+
 function describeCheck(check: UrlCheck): string {
   return check.status === null
     ? `no response (${check.error ?? "unknown error"})`

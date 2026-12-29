@@ -4,8 +4,8 @@
   "description": "Read-only API that returns information about Nintendo amiibo figures. No auth required, supports filtering by name, id, or type.",
   "category": "games-comics",
   "difficulty": "beginner",
-  "baseUrl": "https://amiiboapi.com/api/amiibo",
-  "documentationUrl": "https://amiiboapi.com/docs/",
+  "baseUrl": "https://amiiboapi.org/api/amiibo",
+  "documentationUrl": "https://amiiboapi.org/docs/",
   "auth": { "required": false, "type": "none" },
   "endpoints": [
     { "path": "/", "method": "GET", "description": "Return all amiibo available in the API" }

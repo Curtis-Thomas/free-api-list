@@ -20,7 +20,7 @@ This guide is for the maintainer. `/today` gathers the repo's state, shows a pri
 
 2. Approve or deny the one `gather.mjs --api` prompt. It only makes GET requests. If you deny it, the security and traffic lines show as unavailable and the rest still works.
 
-3. Read the brief. It's one screen: a header with `main` health and security status, then numbered items with an owner (`you` or an agent) and an estimate of your time, then stats.
+3. Read the brief. It's one screen: a header with `main` health, security status and discussions waiting for a reply, then numbered items with an owner (`you` or an agent) and an estimate of your time, then stats.
 
 4. Reply with what to dispatch:
 

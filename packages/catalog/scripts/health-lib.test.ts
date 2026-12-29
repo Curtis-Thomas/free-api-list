@@ -12,6 +12,7 @@ import {
   renderMarkdown,
   shouldFallbackToGet,
   type UrlCheck,
+  withEndpointFallback,
 } from "./health-lib.js";
 
 const check = (over: Partial<UrlCheck> = {}): UrlCheck => ({
@@ -117,6 +118,30 @@ describe("interpretCors / compareCors", () => {
     expect(compareCors("no", "no")).toBeNull();
     expect(compareCors("yes", "inconclusive")).toBeNull();
     expect(compareCors("unknown", "yes")).toBeNull();
+  });
+});
+
+describe("withEndpointFallback", () => {
+  const down = check({ status: 503, method: "GET", outcome: "down" });
+  const probe = (status: number | null) => ({
+    url: "https://example.com/a",
+    status,
+    allowOrigin: null,
+    observed: "inconclusive" as const,
+  });
+
+  it("does not report a down baseUrl when the endpoint probe succeeds", () => {
+    const baseUrl = withEndpointFallback(down, probe(200));
+    expect(baseUrl).toEqual({ ...down, outcome: "degraded" });
+    expect(deriveFindings("a", baseUrl, check(), "unknown", probe(200))).toEqual([]);
+  });
+  it("keeps a down baseUrl when the probe fails or was skipped", () => {
+    for (const p of [probe(503), probe(404), probe(null), null]) {
+      expect(withEndpointFallback(down, p)).toEqual(down);
+    }
+  });
+  it("leaves a baseUrl that is not down alone", () => {
+    expect(withEndpointFallback(check(), probe(200))).toEqual(check());
   });
 });
 

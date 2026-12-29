@@ -1,0 +1,51 @@
+{
+  "id": "a7s-analytics",
+  "name": "A7s Analytics (A7s.ai)",
+  "description": "A read-only API for your own website's traffic analytics: headline metrics, time series, breakdowns by page, source, country or device, and AI crawler and agent visits. You need an A7s.ai account with a tracked site.",
+  "category": "development",
+  "difficulty": "intermediate",
+  "baseUrl": "https://a7s.ai/api",
+  "documentationUrl": "https://a7s.ai/docs/api",
+  "auth": {
+    "required": true,
+    "type": "bearer",
+    "notes": "Send a workspace API key as `Authorization: Bearer a7s_...`. Create one in the dashboard under Settings -> API Keys. The free plan needs no credit card and allows 1 active key and 100 API and MCP queries per month. /version needs no key."
+  },
+  "endpoints": [
+    {
+      "path": "/sites",
+      "method": "GET",
+      "description": "List all sites in the authenticated workspace with site ID, domain, name, and timezone"
+    },
+    {
+      "path": "/sites/{site_id}/stats/top",
+      "method": "GET",
+      "description": "Get headline visitors, pageviews, AI visits, AI traffic share, AI-referred visitors, and period comparison (e.g. ?period=7d)"
+    },
+    {
+      "path": "/sites/{site_id}/stats/timeseries",
+      "method": "GET",
+      "description": "Get hourly, daily, weekly, or monthly time-series points separating human and AI traffic (e.g. ?period=30d&metric=pageviews)"
+    },
+    {
+      "path": "/sites/{site_id}/stats/breakdown",
+      "method": "GET",
+      "description": "Break down traffic by page, source, channel, country, device, browser, OS, or AI agent with optional filters (e.g. ?period=7d&dim=page&limit=10)"
+    },
+    {
+      "path": "/sites/{site_id}/stats/ai-readers",
+      "method": "GET",
+      "description": "List AI crawlers, fetchers, agents, and bots reading the site with visit counts and pages read (e.g. ?period=30d)"
+    },
+    {
+      "path": "/version",
+      "method": "GET",
+      "description": "Return the live production platform release version and release timestamp (no auth required, CORS enabled)"
+    }
+  ],
+  "tags": ["analytics", "web-analytics", "ai-traffic", "seo", "metrics"],
+  "cors": "no",
+  "https": true,
+  "pricing": "freemium",
+  "addedAt": "2026-12-18"
+}

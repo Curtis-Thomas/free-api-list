@@ -20,6 +20,7 @@ import {
   type UrlCheck,
   type UrlKind,
   USER_AGENT,
+  withEndpointFallback,
 } from "./health-lib.js";
 
 const CONCURRENCY = 6;
@@ -128,11 +129,12 @@ async function probeCors(api: ApiEntry): Promise<EntryResult["cors"]> {
 }
 
 async function checkApi(api: ApiEntry): Promise<EntryResult> {
-  const [baseUrl, documentationUrl, cors] = await Promise.all([
+  const [baseUrlCheck, documentationUrl, cors] = await Promise.all([
     checkUrl("baseUrl", api.baseUrl),
     checkUrl("documentationUrl", api.documentationUrl),
     probeCors(api),
   ]);
+  const baseUrl = withEndpointFallback(baseUrlCheck, cors.probe);
   return {
     id: api.id,
     name: api.name,
