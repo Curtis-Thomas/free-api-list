@@ -1,0 +1,41 @@
+{
+  "id": "frontrunner-jobs",
+  "name": "Frontrunner Jobs API",
+  "description": "Search open jobs around the world by title, place, level, work mode, pay and visa support, then fetch any job in full. Good for job boards, alerts and labour market projects. Free to use with credit and a link to the job page.",
+  "category": "jobs",
+  "difficulty": "beginner",
+  "baseUrl": "https://jobsfrontrunner.com",
+  "documentationUrl": "https://jobsfrontrunner.com/developers",
+  "auth": {
+    "required": false,
+    "type": "none"
+  },
+  "endpoints": [
+    {
+      "path": "/jobs.json",
+      "method": "GET",
+      "description": "Search open jobs, for example ?q=nurse&loc=Toronto",
+      "sampleRequest": "https://jobsfrontrunner.com/jobs.json?q=nurse"
+    },
+    {
+      "path": "/jobs/{slug}.json",
+      "method": "GET",
+      "description": "Get one job in full by its slug"
+    },
+    {
+      "path": "/companies.json",
+      "method": "GET",
+      "description": "List employers with open jobs and how many each has"
+    }
+  ],
+  "tags": [
+    "jobs",
+    "careers",
+    "employment",
+    "search"
+  ],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-29"
+}
