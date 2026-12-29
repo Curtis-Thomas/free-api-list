@@ -20,7 +20,7 @@
     {
       "path": "/api/posts",
       "method": "POST",
-      "description": "Create a draft, scheduled or immediate post"
+      "description": "Create a draft or scheduled post"
     },
     {
       "path": "/api/posts/{id}",
@@ -43,13 +43,7 @@
       "description": "List supported platforms and their availability"
     }
   ],
-  "tags": [
-    "social-media",
-    "scheduling",
-    "publishing",
-    "analytics",
-    "marketing"
-  ],
+  "tags": ["social-media", "scheduling", "publishing", "analytics", "marketing"],
   "cors": "yes",
   "https": true,
   "pricing": "freemium",
