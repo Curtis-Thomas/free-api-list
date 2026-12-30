@@ -1,15 +1,15 @@
 {
   "id": "rate-api",
   "name": "Rate-API",
-  "description": "Exchange rates for 160+ currencies, checked hourly: latest rates, conversion, historical rates, time series and fluctuation, as JSON, XML or CSV. Also offers SDKs for JavaScript, Python and PHP and a hosted MCP server for AI agents.",
+  "description": "Exchange rates for about 160 currencies, updated hourly, for apps that need current and historical rates. The free plan covers latest rates and the currency list; conversion and historical rates need a paid plan.",
   "category": "currency-exchange",
-  "difficulty": "beginner",
+  "difficulty": "intermediate",
   "baseUrl": "https://rate-api.com/api/v1",
   "documentationUrl": "https://rate-api.com/docs/api",
   "auth": {
     "required": true,
     "type": "api_key",
-    "notes": "Get a free key at https://rate-api.com/register (no card). Send it as `X-API-Key: <key>` or `Authorization: Bearer <key>`, or put it in the path (`/api/v1/<key>/latest`). The free plan has 2,500 requests a month for latest rates and currency lists; conversion and historical rates need the Pro plan, and new accounts get a 14-day Pro trial. /health needs no key."
+    "notes": "Get a free key at https://rate-api.com/register (no card). Send it as `X-API-Key: <key>` or `Authorization: Bearer <key>`. The free plan has 2,500 requests a month for latest rates and currency lists; conversion and historical rates need a paid plan, and new accounts get a 14-day Pro trial. /health needs no key."
   },
   "endpoints": [
     {
@@ -38,7 +38,7 @@
       "description": "Check that the API is up (no key needed)"
     }
   ],
-  "tags": ["currency", "exchange-rates", "forex", "conversion", "historical", "finance", "mcp"],
+  "tags": ["currency", "exchange-rates", "forex", "conversion", "historical", "mcp"],
   "cors": "yes",
   "https": true,
   "pricing": "freemium",
