@@ -6,22 +6,26 @@
   "difficulty": "beginner",
   "baseUrl": "https://aikstockdata.com",
   "documentationUrl": "https://aikstockdata.com/en/api",
-  "auth": { "required": false, "type": "none" },
+  "auth": {
+    "required": false,
+    "type": "none",
+    "notes": "No key needed. Non-commercial use with attribution; commercial redistribution is not permitted (aiksd-public-1.1, https://aikstockdata.com/licenses/aiksd-public-1.1.txt)."
+  },
   "endpoints": [
+    {
+      "path": "/data/public/today.json",
+      "method": "GET",
+      "description": "Daily digest: index closes, market breadth and top filings"
+    },
+    {
+      "path": "/data/public/s/{code}.json",
+      "method": "GET",
+      "description": "One stock by 6-digit code: close, valuation, financials and recent filings"
+    },
     {
       "path": "/data/public/index.json",
       "method": "GET",
-      "description": "Catalog of the public data files (quotes, DART disclosures, earnings) with sizes, freshness and pipeline status"
-    },
-    {
-      "path": "/openapi.json",
-      "method": "GET",
-      "description": "OpenAPI 3.1 description of the public JSON and file endpoints"
-    },
-    {
-      "path": "/llms.txt",
-      "method": "GET",
-      "description": "Plain-text guide for AI agents on the data, limits and the remote MCP server"
+      "description": "Catalog of the public data files with sizes and freshness"
     }
   ],
   "tags": ["korea", "stocks", "kospi", "kosdaq", "dart", "open-data", "mcp", "finance"],
