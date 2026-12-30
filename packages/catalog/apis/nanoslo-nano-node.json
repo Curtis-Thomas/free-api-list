@@ -9,13 +9,13 @@
   "auth": {
     "required": false,
     "type": "none",
-    "notes": "Send a JSON body with an action field, for example {\"action\":\"block_count\"}. Read actions only; the node answers with requestsLimit fields that show the per-client request quota."
+    "notes": "Send a JSON body with an action field, for example {\"action\":\"block_count\"}. Query actions and process (broadcast a block you signed) are accepted; work_generate is not offered, so compute proof of work yourself. Each answer reports the per-client request quota (requestsLimit)."
   },
   "endpoints": [
     {
       "path": "/proxy",
       "method": "POST",
-      "description": "Node RPC: actions such as block_count, account_balance, account_history, account_info and block_info"
+      "description": "Node RPC: query actions such as block_count, account_balance, account_info, account_history and block_info, plus process to broadcast a signed block"
     }
   ],
   "tags": ["nano", "xno", "blockchain", "node", "rpc"],
