@@ -1,0 +1,32 @@
+{
+  "id": "aikstockdata",
+  "name": "AI K-Stock Data (aikstockdata)",
+  "description": "Free, keyless Korean stock data: settled closing prices (T+1) for KOSPI, KOSDAQ and KONEX listings, DART disclosure receipt times with the market session, and earnings, as JSON and CSV files. Not real-time; ETFs are not covered.",
+  "category": "finance",
+  "difficulty": "beginner",
+  "baseUrl": "https://aikstockdata.com",
+  "documentationUrl": "https://aikstockdata.com/en/api",
+  "auth": { "required": false, "type": "none" },
+  "endpoints": [
+    {
+      "path": "/data/public/index.json",
+      "method": "GET",
+      "description": "Catalog of the public data files (quotes, DART disclosures, earnings) with sizes, freshness and pipeline status"
+    },
+    {
+      "path": "/openapi.json",
+      "method": "GET",
+      "description": "OpenAPI 3.1 description of the public JSON and file endpoints"
+    },
+    {
+      "path": "/llms.txt",
+      "method": "GET",
+      "description": "Plain-text guide for AI agents on the data, limits and the remote MCP server"
+    }
+  ],
+  "tags": ["korea", "stocks", "kospi", "kosdaq", "dart", "open-data", "mcp", "finance"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-30"
+}
