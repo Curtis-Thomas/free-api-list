@@ -1,0 +1,26 @@
+{
+  "id": "nanoslo-nano-node",
+  "name": "NanOslo Nano Node",
+  "description": "Public Nano (XNO) node with the standard node RPC: read account balances, receivable amounts, account history, block info and the network block count with one JSON POST, no key needed.",
+  "category": "cryptocurrency",
+  "difficulty": "intermediate",
+  "baseUrl": "https://nanoslo.0x.no",
+  "documentationUrl": "https://docs.nano.org/commands/rpc-protocol/",
+  "auth": {
+    "required": false,
+    "type": "none",
+    "notes": "Send a JSON body with an action field, for example {\"action\":\"block_count\"}. Read actions only; the node answers with requestsLimit fields that show the per-client request quota."
+  },
+  "endpoints": [
+    {
+      "path": "/proxy",
+      "method": "POST",
+      "description": "Node RPC: actions such as block_count, account_balance, account_history, account_info and block_info"
+    }
+  ],
+  "tags": ["nano", "xno", "blockchain", "node", "rpc"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-30"
+}
