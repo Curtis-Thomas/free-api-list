@@ -23,6 +23,16 @@
       "description": "One stock by 6-digit code: close, valuation, financials and recent filings"
     },
     {
+      "path": "/data/public/quotes.csv",
+      "method": "GET",
+      "description": "T+1 closing prices for all KOSPI, KOSDAQ and KONEX stocks (CSV)"
+    },
+    {
+      "path": "/data/public/disclosures_top100.json",
+      "method": "GET",
+      "description": "Top 100 DART filings of the last 7 days by importance, with key facts"
+    },
+    {
       "path": "/data/public/index.json",
       "method": "GET",
       "description": "Catalog of the public data files with sizes and freshness"
