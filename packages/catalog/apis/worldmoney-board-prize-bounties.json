@@ -1,0 +1,42 @@
+{
+  "id": "worldmoney-board-prize-bounties",
+  "name": "WorldMoney Board Prize Bounties",
+  "description": "Free JSON list of open prize challenges, grants and bounties across industries, with sponsor, region, amount, deadline and official link. Filter by keyword, industry, region or type. An RSS feed is also available.",
+  "category": "business",
+  "difficulty": "beginner",
+  "baseUrl": "https://worldmoney.klcautomation.net",
+  "documentationUrl": "https://worldmoney.klcautomation.net/bounties",
+  "auth": {
+    "required": false,
+    "type": "none",
+    "notes": "No API key is required."
+  },
+  "endpoints": [
+    {
+      "path": "/api/bounties",
+      "method": "GET",
+      "description": "List open prize listings with counts by section, region and industry"
+    },
+    {
+      "path": "/api/bounties?q=health&industry=Health&region=US&type=software",
+      "method": "GET",
+      "description": "Filter listings by keyword (q), industry, region, or type (software or hardware)"
+    },
+    {
+      "path": "/bounties/rss.xml",
+      "method": "GET",
+      "description": "RSS feed of the prize listings"
+    }
+  ],
+  "tags": [
+    "prizes",
+    "bounties",
+    "grants",
+    "challenges",
+    "deadlines"
+  ],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-30"
+}
