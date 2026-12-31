@@ -1,0 +1,46 @@
+{
+  "id": "aikstockdata",
+  "name": "AI K-Stock Data (aikstockdata)",
+  "description": "Free, keyless Korean stock data: prior-day settled closing prices for KOSPI, KOSDAQ and KONEX listings, DART disclosure receipt times with the market session, and earnings, as JSON and CSV files. Not real-time; ETFs are not covered.",
+  "category": "finance",
+  "difficulty": "beginner",
+  "baseUrl": "https://aikstockdata.com",
+  "documentationUrl": "https://aikstockdata.com/en/api",
+  "auth": {
+    "required": false,
+    "type": "none",
+    "notes": "No key needed. Non-commercial use with attribution; commercial redistribution is not permitted (https://aikstockdata.com/terms)."
+  },
+  "endpoints": [
+    {
+      "path": "/data/public/today.json",
+      "method": "GET",
+      "description": "Daily digest: index closes, market breadth and top filings"
+    },
+    {
+      "path": "/data/public/s/{code}.json",
+      "method": "GET",
+      "description": "One stock by 6-digit code: close, valuation, financials and recent filings"
+    },
+    {
+      "path": "/data/public/quotes.csv",
+      "method": "GET",
+      "description": "Prior-day settled closing prices for KOSPI, KOSDAQ and KONEX stocks (CSV)"
+    },
+    {
+      "path": "/data/public/disclosures_top100.json",
+      "method": "GET",
+      "description": "Top 100 DART filings of the last 7 days by importance, with key facts where available"
+    },
+    {
+      "path": "/data/public/index.json",
+      "method": "GET",
+      "description": "Catalog of the public data files with sizes and freshness"
+    }
+  ],
+  "tags": ["korea", "stocks", "kospi", "kosdaq", "dart", "open-data"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-30"
+}
