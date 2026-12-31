@@ -1,7 +1,7 @@
 {
   "id": "aikstockdata",
   "name": "AI K-Stock Data (aikstockdata)",
-  "description": "Free, keyless Korean stock data: settled closing prices (T+1) for KOSPI, KOSDAQ and KONEX listings, DART disclosure receipt times with the market session, and earnings, as JSON and CSV files. Not real-time; ETFs are not covered.",
+  "description": "Free, keyless Korean stock data: prior-day settled closing prices for KOSPI, KOSDAQ and KONEX listings, DART disclosure receipt times with the market session, and earnings, as JSON and CSV files. Not real-time; ETFs are not covered.",
   "category": "finance",
   "difficulty": "beginner",
   "baseUrl": "https://aikstockdata.com",
@@ -9,7 +9,7 @@
   "auth": {
     "required": false,
     "type": "none",
-    "notes": "No key needed. Non-commercial use with attribution; commercial redistribution is not permitted (aiksd-public-1.1, https://aikstockdata.com/licenses/aiksd-public-1.1.txt)."
+    "notes": "No key needed. Non-commercial use with attribution; commercial redistribution is not permitted (https://aikstockdata.com/terms)."
   },
   "endpoints": [
     {
@@ -25,12 +25,12 @@
     {
       "path": "/data/public/quotes.csv",
       "method": "GET",
-      "description": "T+1 closing prices for all KOSPI, KOSDAQ and KONEX stocks (CSV)"
+      "description": "Prior-day settled closing prices for KOSPI, KOSDAQ and KONEX stocks (CSV)"
     },
     {
       "path": "/data/public/disclosures_top100.json",
       "method": "GET",
-      "description": "Top 100 DART filings of the last 7 days by importance, with key facts"
+      "description": "Top 100 DART filings of the last 7 days by importance, with key facts where available"
     },
     {
       "path": "/data/public/index.json",
@@ -38,7 +38,7 @@
       "description": "Catalog of the public data files with sizes and freshness"
     }
   ],
-  "tags": ["korea", "stocks", "kospi", "kosdaq", "dart", "open-data", "mcp", "finance"],
+  "tags": ["korea", "stocks", "kospi", "kosdaq", "dart", "open-data"],
   "cors": "yes",
   "https": true,
   "pricing": "free",
