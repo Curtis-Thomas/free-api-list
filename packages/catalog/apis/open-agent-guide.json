@@ -1,0 +1,20 @@
+{
+  "id": "open-agent-guide",
+  "name": "Open Agent Guide",
+  "description": "Find AI tools by task and compare pricing, trust (data retention), integrations (MCP, SDKs) and portability (self-hosting, data export). Check the sources for each product.",
+  "category": "development",
+  "difficulty": "beginner",
+  "baseUrl": "https://www.openagentguide.com/api/v1/catalog",
+  "documentationUrl": "https://www.openagentguide.com/api/v1/docs",
+  "auth": { "required": false, "type": "none" },
+  "endpoints": [
+    { "path": "/products/", "method": "GET", "description": "Search and filter AI products" },
+    { "path": "/categories/", "method": "GET", "description": "List product categories" },
+    { "path": "/capabilities/", "method": "GET", "description": "List capabilities for product searches" }
+  ],
+  "tags": ["ai", "software", "mcp", "pricing", "data-portability"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-31"
+}
