@@ -1,0 +1,24 @@
+{
+  "id": "shortsmonkey",
+  "name": "ShortsMonkey",
+  "description": "Search YouTube videos by topic and view-to-subscriber ratio. Use the results to compare a small channel's breakout videos with trending Shorts in a region or to look up a single video by ID.",
+  "category": "video",
+  "difficulty": "intermediate",
+  "baseUrl": "https://api.shortsmonkey.com/v1",
+  "documentationUrl": "https://www.shortsmonkey.com/en/docs",
+  "auth": {
+    "required": true,
+    "type": "bearer",
+    "notes": "Sign in to the API Console and create a key with the api:read scope. Send it in the Authorization header as Bearer <key>. Each account has 10 free REST data calls per day, resetting at midnight in Asia/Shanghai. Do not redistribute raw datasets."
+  },
+  "endpoints": [
+    {"path": "/rankings/hot-today", "method": "GET", "description": "List trending YouTube Shorts for a region"},
+    {"path": "/videos/outliers/search", "method": "POST", "description": "Search for videos that outperform their channel size"},
+    {"path": "/videos/{video_id}", "method": "GET", "description": "Look up a video's performance by ID"}
+  ],
+  "tags": ["youtube", "shorts", "analytics", "video-research"],
+  "cors": "unknown",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2027-01-01"
+}
