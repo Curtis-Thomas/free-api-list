@@ -1,0 +1,53 @@
+{
+  "id": "aidata-broker",
+  "name": "AIData.Broker",
+  "description": "Keyless commercial AI training-data qualification, Hugging Face dataset commercial-licence compliance checks, aggregate market-rate benchmarks, and anonymized commercial dataset supply catalogs (Croissant 1.0 JSON-LD and JSON).",
+  "category": "machine-learning",
+  "difficulty": "beginner",
+  "baseUrl": "https://aidata.broker",
+  "documentationUrl": "https://aidata.broker/mcp-server",
+  "auth": {
+    "required": false,
+    "type": "none",
+    "notes": "All listed read endpoints are keyless with CORS enabled. Optional Bearer API key under the Market Data Licence unlocks full row-level market tables."
+  },
+  "endpoints": [
+    {
+      "path": "/api/datasets/licence",
+      "method": "GET",
+      "description": "Check whether a public Hugging Face dataset allows commercial AI training (?set=owner/name), flagging code-vs-data licence mismatches and model-output restrictions"
+    },
+    {
+      "path": "/api/acquire/qualify",
+      "method": "GET",
+      "description": "Evaluate commercial private-dataset supply fit, standardized delivery schemas, cleaning standards, and US/EU compliance gates (?vertical=enterprise-b2b)"
+    },
+    {
+      "path": "/acquire/catalog.json",
+      "method": "GET",
+      "description": "Fetch anonymized aggregate counts of introduction-consented non-clinical commercial dataset holders across 25 vertical tracks, regions, languages, and systems"
+    },
+    {
+      "path": "/acquire/croissant.json",
+      "method": "GET",
+      "description": "Read the MLCommons Croissant 1.0 JSON-LD DataCatalog of commercial supply tracks with typed delivery-schema fields"
+    },
+    {
+      "path": "/rates/summary.json",
+      "method": "GET",
+      "description": "Retrieve aggregate AI training-data market-rate benchmarks computed from sourced public price observations by modality"
+    }
+  ],
+  "tags": [
+    "ai",
+    "training-data",
+    "datasets",
+    "licensing",
+    "croissant",
+    "mcp"
+  ],
+  "cors": "yes",
+  "https": true,
+  "pricing": "freemium",
+  "addedAt": "2027-01-01"
+}
