@@ -1,0 +1,46 @@
+{
+  "id": "cryptokeyhole",
+  "name": "CryptoKeyhole",
+  "description": "Daily history for Bitcoin, Ethereum and other coins as JSON or CSV. On-chain metrics such as active addresses and hash rate are calculated from the provider's own nodes; prices and a fear and greed index are included too.",
+  "category": "cryptocurrency",
+  "difficulty": "beginner",
+  "baseUrl": "https://cryptokeyhole.com/api/v1",
+  "documentationUrl": "https://cryptokeyhole.com/data-access/",
+  "auth": {
+    "required": false,
+    "type": "none",
+    "notes": "The endpoints listed here need no key (up to 1,200 requests a minute per IP address). Hourly data and the metrics outside the free view need a key from a paid plan. Free data is CC BY 4.0 for people: credit CryptoKeyhole with a link. AI systems may quote a figure with a link when a person asks; bulk collection, model training and unattended use by AI systems need the API & Team plan (https://cryptokeyhole.com/terms/#ai)."
+  },
+  "endpoints": [
+    {
+      "path": "/series",
+      "method": "GET",
+      "description": "Get a metric's history by day, week, month or year (e.g. ?metric=btc.active-addresses&last=30, add &format=csv for CSV)"
+    },
+    {
+      "path": "/catalog",
+      "method": "GET",
+      "description": "List Bitcoin metrics with their IDs, units, intervals and the plan each one needs"
+    },
+    {
+      "path": "/fear-and-greed",
+      "method": "GET",
+      "description": "Get a coin's fear and greed index (e.g. ?coin=btc)"
+    },
+    {
+      "path": "/mining/clock",
+      "method": "GET",
+      "description": "Get the last 24 hours of Bitcoin blocks with their times and mining pools"
+    },
+    {
+      "path": "/eth-stakers",
+      "method": "GET",
+      "description": "Get staked ether by the name of its holder or operator"
+    }
+  ],
+  "tags": ["bitcoin", "ethereum", "on-chain", "time-series", "market-data"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "freemium",
+  "addedAt": "2027-01-02"
+}
